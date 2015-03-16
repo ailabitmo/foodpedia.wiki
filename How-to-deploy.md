@@ -70,6 +70,23 @@ sudo docker-compose up -d --no-deps home pathrouter
 sudo docker-compose logs
 ```
 
+#### If something went bad
+```bash
+# stop all started containers
+sudo docker-compose stop
+# remove all containers
+sudo docker-compose rm
+# pull latest containers
+sudo docker-compose pull
+# build needed containers
+sudo docker-compose build
+# put dump to ./update/ directory
+# up all services
+sudo docker-compose up -d
+# monitor logs
+sudo docker-compose logs
+```
+
 ### How to upload a data dump to endpoint
 #### via docker (on container's start):
 place the dump to the directory ./foodpedia/upload/ before running the endpoint service
