@@ -9,11 +9,12 @@ sudo docker run --rm \
 -v "$(pwd)"/result.ttl:/upload/dump.ttl \
 foodpedia/goodsmatrix_parser <category>
 ```
+Use category's name from goodsmatrix's URL.
+
 The yandex_translate_api_key is used to translate food's name an description to English with help of Yandex Translate API.
 You can find it in Basecamp:
 https://basecamp.com/2517633/projects/5593591/documents/6333756
 
-Use category's name from goodsmatrix's URL.
 ##### example: how to parse the Milk category
 Milk products category's URL: http://goodsmatrix.ru/goods-catalogue/Milk.html
 ```bash
