@@ -8,11 +8,23 @@ sudo docker run --rm \
 -e "yandexapikey=<yandex_translate_api_key>" \
 -v "$(pwd)"/result.ttl:/upload/dump.ttl \
 foodpedia/goodsmatrix_parser <category>
+
+# if the category is big then it make sense to up local agrovoc endpoint:
+sudo docker build -t local-agrovoc ./foodpedia-parser-v2/AGROVOC-products-substances/
+sudo docker run -d --name local-agrovoc local-agrovoc
+
+sudo docker pull foodpedia/goodsmatrix_parser
+touch "$(pwd)"/result.ttl
+sudo docker run --rm \
+-e "yandexapikey=<yandex_translate_api_key>" \
+-e "agrovoc_endpoint=http://local-agrovoc:3030/agrovoc/query" \
+--link local-agrovoc:local-agrovoc \
+-v "$(pwd)"/result.ttl:/upload/dump.ttl \
+foodpedia/goodsmatrix_parser <category>
 ```
 Use category's name from goodsmatrix's URL.
 
-The yandex_translate_api_key is used to translate food's name an description to English with help of Yandex Translate API.
-You can find it in Basecamp:
+The yandex_translate_api_key is used to translate food's name and description to English with help of Yandex Translate API. You can find it in Basecamp:
 https://basecamp.com/2517633/projects/5593591/documents/6333756
 
 ##### example: how to parse the Milk category
